@@ -1,8 +1,8 @@
 """Shared RiseUp API client for the standalone skill scripts.
 
 Zero third-party dependencies — uses only the Python 3 standard library so the
-skill is drop-in ready with no `pip install` / `npm install` step. Import this
-from the per-endpoint CLI scripts (get_budget.py, get_transactions.py).
+skill is drop-in ready with no install step. Import this from the per-endpoint
+CLI scripts (get_budget.py, get_transactions.py).
 
 Auth: a RiseUp Personal Access Token (PAT) read from the RISEUP_PAT environment
 variable. Create one at https://input.riseup.co.il/developer/tokens with the
@@ -32,9 +32,8 @@ class RiseupError(Exception):
 def load_config():
     """Read and validate PAT + API base from the environment.
 
-    Mirrors the MCP server's validation so the failure messages an agent sees
-    are the same helpful ones, pointing at the tokens page when something's off.
-    Returns a dict: {"pat": str, "api_base": str}.
+    Validation fails early with actionable messages that point at the tokens
+    page when something's off. Returns a dict: {"pat": str, "api_base": str}.
     """
     pat = os.environ.get("RISEUP_PAT")
     if pat is None:

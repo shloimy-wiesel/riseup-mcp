@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Fetch a RiseUp monthly budget (envelopes: planned vs. actual).
 
-Mirrors the MCP server's `get_budget` tool. Prints the raw budget JSON to
-stdout so you can read it directly or pipe it to `jq`.
+Prints the raw budget JSON to stdout so you can read it directly or pipe it to
+`jq`. See references/response-shapes.md for the field meanings.
 
 Usage:
     python get_budget.py [DATE] [--months-back N]

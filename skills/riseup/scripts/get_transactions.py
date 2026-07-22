@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Fetch individual RiseUp cashflow transactions, filtered.
 
-Mirrors the MCP server's `get_transactions` tool. Prints the raw transactions
-JSON to stdout so you can read it directly or pipe it to `jq`.
+Prints the raw transactions JSON to stdout so you can read it directly or pipe
+it to `jq`. See references/response-shapes.md for the field meanings.
 
 Filters combine with AND. At least one of --month or --date is required —
 the API rejects unfiltered queries to avoid unbounded results. (businessName
@@ -34,7 +34,7 @@ from riseup_client import build_query, riseup_get, run
 
 MONTH_RE = re.compile(r"^\d{4}-\d{2}$")
 DAY_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
-# Reject the same HTML/code chars the MCP server's businessName validator does.
+# Reject HTML/code chars in the merchant filter, matching the API's own validator.
 BUSINESS_FORBIDDEN_RE = re.compile(r"""[<>{}\[\]\\/"']""")
 
 
