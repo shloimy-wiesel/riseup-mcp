@@ -84,6 +84,19 @@ const claude = new Claude({
 
 More tools (`get_balances`, `get_cashflow`) coming in future releases.
 
+## Agent Skill (no install required)
+
+If your agent runtime supports [Agent Skills](https://www.anthropic.com/news/agent-skills)
+(e.g. Claude Code / Claude Desktop's `skills/` convention), there's a lighter-weight
+alternative to running this MCP server: a self-contained skill under
+[`skills/riseup/`](./skills/riseup). It calls the same RiseUp API with the same PAT via
+two dependency-free Python scripts — no `npm install`, no server process, and no MCP
+runtime. It's also easier on agent context: a skill's short description is loaded lazily,
+whereas an MCP server's full tool definitions load into every session upfront.
+
+The skill sits **alongside** the MCP server, not as a replacement — use whichever fits
+your client. See [`skills/riseup/SKILL.md`](./skills/riseup/SKILL.md) to get started.
+
 ## Documentation
 
 Longer-form docs live in [`docs/`](./docs):

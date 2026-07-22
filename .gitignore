@@ -6,3 +6,6 @@ dist/
 .vscode/
 .claude/
 coverage/
+__pycache__/
+*.pyc
+.serena/
